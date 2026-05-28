@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECC Consulting Global – PR Pathway Process</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Open Sans', Arial, sans-serif;
+    background: #f0f4f8;
+    padding: 20px;
+    min-height: 100vh;
+  }
+
+  .page-switcher {
+    width: 1100px;
+    margin: 0 auto 14px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 14px rgba(0,45,98,0.12);
+    padding: 10px;
+    display: flex;
+    gap: 8px;
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+  }
+
+  .page-switcher button {
+    flex: 1;
+    border: 1px solid #c6d7ea;
+    background: #f7fbff;
+    color: #002D62;
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .page-switcher button.active {
+    background: #002D62;
+    border-color: #002D62;
+    color: #FFD700;
+  }
+
+  .page-view {
+    display: none;
+  }
+
+  .page-view.active {
+    display: block;
+  }
+
+  .page {
+    width: 1100px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.12);
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #002D62 0%, #004FA3 60%, #0066CC 100%);
+    padding: 28px 40px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left {
+    width: 130px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .header-logo {
+    width: 92px;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid rgba(255,215,0,0.75);
+    box-shadow: 0 3px 14px rgba(0,0,0,0.25);
+    background: #061a33;
+  }
+  .logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #FFD700;
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+  }
+  .logo-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    color: #a8c8f0;
+    letter-spacing: 3px;
+    margin-top: 2px;
+  }
+  .header-title {
+    text-align: center;
+    flex: 1;
+    padding: 0 20px;
+  }
+  .header-title h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .header-title p {
+    font-size: 11px;
+    color: #a8c8f0;
+    margin-top: 4px;
+    font-style: italic;
+  }
+  .header-badge {
+    background: rgba(255,215,0,0.15);
+    border: 2px solid #FFD700;
+    border-radius: 8px;
+    padding: 8px 16px;
+    text-align: center;
+  }
+  .header-badge span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: #FFD700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: block;
+    line-height: 1.4;
+  }
+
+  /* COUNTRIES STRIP */
+  .countries-strip {
+    background: #004FA3;
+    padding: 8px 40px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .countries-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: #FFD700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    margin-right: 6px;
+  }
+  .country-pill {
+    background: rgba(255,255,255,0.15);
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* MAIN CONTENT */
+  .content {
+    padding: 20px 30px 16px;
+    background: #f8fafc;
+  }
+
+  /* TWO-COLUMN GRID */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+
+  .flow-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* STEP CARD */
+  .step-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 8px;
+    border-left: 5px solid;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 10px 13px 10px 13px;
+    position: relative;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 6px;
+  }
+
+  .step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #002D62;
+    line-height: 1.2;
+  }
+
+  .step-body {
+    display: flex;
+    gap: 10px;
+  }
+
+  .step-col {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .step-col-label {
+    font-size: 8.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 3px;
+    color: #7a8fa6;
+  }
+
+  .step-items {
+    list-style: none;
+  }
+
+  .step-items li {
+    font-size: 9px;
+    color: #3a4a5c;
+    line-height: 1.45;
+    padding-left: 10px;
+    position: relative;
+    margin-bottom: 1px;
+  }
+
+  .step-items li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    font-size: 8px;
+    color: #0066CC;
+    top: 1px;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 2px;
+  }
+
+  .pill {
+    background: #e8f0fe;
+    color: #002D62;
+    font-size: 8px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 12px;
+    letter-spacing: 0.3px;
+    border: 1px solid #c5d8f8;
+  }
+
+  /* ARROW BETWEEN STEPS */
+  .arrow-down {
+    width: 2px;
+    height: 12px;
+    position: relative;
+    margin: 2px 0;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .arrow-down::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 9px;
+    background: #0066CC;
+    opacity: 0.5;
+  }
+  .arrow-down::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #0066CC;
+    opacity: 0.6;
+  }
+
+  /* CROSS-COLUMN CONNECTOR */
+  .connector-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 6px 0;
+    padding: 0 12px;
+  }
+  .connector-line {
+    height: 2px;
+    background: linear-gradient(to right, #0066CC, #00A86B);
+    opacity: 0.4;
+    flex: 1;
+    border-radius: 2px;
+  }
+  .connector-label {
+    font-size: 8px;
+    font-weight: 700;
+    color: #0066CC;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0 8px;
+    opacity: 0.7;
+  }
+
+  /* COLOR PALETTE PER STEP GROUP */
+  /* Steps 1-4: Blue */
+  .s1 { border-color: #0066CC; }
+  .s1 .step-num { background: #0066CC; }
+  /* Steps 5-8: Teal */
+  .s5 { border-color: #0088A9; }
+  .s5 .step-num { background: #0088A9; }
+  /* Steps 9-12: Green */
+  .s9 { border-color: #00875A; }
+  .s9 .step-num { background: #00875A; }
+
+  .s2 { border-color: #1A7BD4; }
+  .s2 .step-num { background: #1A7BD4; }
+  .s3 { border-color: #3491E2; }
+  .s3 .step-num { background: #3491E2; }
+  .s4 { border-color: #0096C7; }
+  .s4 .step-num { background: #0096C7; }
+  .s6 { border-color: #0098A6; }
+  .s6 .step-num { background: #0098A6; }
+  .s7 { border-color: #00A878; }
+  .s7 .step-num { background: #00A878; }
+  .s8 { border-color: #00B367; }
+  .s8 .step-num { background: #00B367; }
+  .s10 { border-color: #3DB576; }
+  .s10 .step-num { background: #3DB576; }
+  .s11 { border-color: #5DC389; }
+  .s11 .step-num { background: #5DC389; }
+  .s12 { border-color: #FFD700; }
+  .s12 .step-num { background: #FFD700; color: #002D62; }
+  .s12 .step-title { color: #7a5c00; }
+
+  /* FINAL OUTCOME BOX */
+  .outcome-bar {
+    background: linear-gradient(135deg, #002D62, #004FA3);
+    color: white;
+    text-align: center;
+    padding: 10px 40px;
+    border-radius: 8px;
+    margin: 12px 0 6px;
+  }
+  .outcome-bar .outcome-icon { font-size: 18px; margin-bottom: 3px; }
+  .outcome-bar h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: #FFD700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .outcome-bar p {
+    font-size: 9.5px;
+    color: #c5d8f8;
+    margin-top: 2px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: #002D62;
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFD700;
+    letter-spacing: 1px;
+  }
+  .footer-tagline {
+    font-style: italic;
+    font-size: 10px;
+    color: #a8c8f0;
+  }
+  .footer-note {
+    font-size: 8.5px;
+    color: #6a90b8;
+    text-align: right;
+  }
+
+  .student-page .content {
+    padding: 22px 30px 18px;
+  }
+
+  .student-intro {
+    background: #ffffff;
+    border-left: 5px solid #FFD700;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+
+  .student-intro h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: #002D62;
+    font-size: 17px;
+    margin-bottom: 5px;
+  }
+
+  .student-intro p {
+    color: #4a5c70;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .student-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .student-step {
+    background: #ffffff;
+    border-radius: 8px;
+    border-top: 4px solid #0066CC;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 12px 13px;
+  }
+
+  .student-step.wide {
+    grid-column: 1 / -1;
+  }
+
+  .student-step .step-header {
+    margin-bottom: 8px;
+  }
+
+  .student-step .step-title {
+    font-size: 12px;
+  }
+
+  .student-blocks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+
+  .student-blocks.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .student-block {
+    min-width: 0;
+  }
+
+  .student-block.full {
+    grid-column: 1 / -1;
+  }
+
+  .student-block h4 {
+    font-size: 8.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #6b7f94;
+    margin-bottom: 4px;
+  }
+
+  .student-list {
+    list-style: none;
+  }
+
+  .student-list li {
+    font-size: 9.2px;
+    color: #3a4a5c;
+    line-height: 1.45;
+    padding-left: 10px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+
+  .student-list li::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #00A878;
+    position: absolute;
+    left: 0;
+    top: 6px;
+  }
+
+  .student-step:nth-child(4n+1) { border-top-color: #0066CC; }
+  .student-step:nth-child(4n+2) { border-top-color: #0088A9; }
+  .student-step:nth-child(4n+3) { border-top-color: #00A878; }
+  .student-step:nth-child(4n+4) { border-top-color: #FFD700; }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page-switcher { display: none; }
+    .page-view { display: block; page-break-after: always; }
+    .page { box-shadow: none; border-radius: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-switcher" aria-label="Pathway page selector">
+  <button class="active" type="button" data-target="pr-page">Permanent Residency Pathway</button>
+  <button type="button" data-target="student-page">International Student Pathways</button>
+</div>
+
+<div id="pr-page" class="page-view active">
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <img class="header-logo" src="ecc-logo.jpeg" alt="ECC Consulting Global logo">
+    </div>
+    <div class="header-title">
+      <h1>Permanent Residency (PR)<br>Pathway Process</h1>
+      <p>End-to-End Migration Support — From Assessment to Citizenship</p>
+    </div>
+    <div class="header-badge">
+      <span>12-STEP</span>
+      <span>PATHWAY</span>
+      <span>GUIDE</span>
+    </div>
+  </div>
+
+  <!-- COUNTRIES STRIP -->
+  <div class="countries-strip">
+    <span class="countries-label">Partner Countries:</span>
+    <span class="country-pill">🍁 Canada</span>
+    <span class="country-pill">🦘 Australia</span>
+    <span class="country-pill">🥝 New Zealand</span>
+    <span class="country-pill">🇬🇧 United Kingdom</span>
+    <span class="country-pill">🇩🇪 Germany</span>
+    <span class="country-pill">☘️ Ireland</span>
+    <span class="country-pill">🌍 Europe Pathways</span>
+    <span class="country-pill">🌐 Other Partner Countries</span>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+    <div class="flow-grid">
+
+      <!-- LEFT COLUMN: Steps 1–6 -->
+      <div class="flow-column">
+
+        <!-- STEP 1 -->
+        <div class="step-wrap">
+          <div class="step-card s1">
+            <div class="step-header">
+              <div class="step-num">1</div>
+              <div class="step-title">Free Initial Assessment</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col">
+                <div class="step-col-label">Profile Evaluated</div>
+                <ul class="step-items">
+                  <li>Migration goals & background review</li>
+                  <li>Age & family status</li>
+                  <li>Education level</li>
+                </ul>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Also Assessed</div>
+                <ul class="step-items">
+                  <li>Work experience</li>
+                  <li>English proficiency</li>
+                  <li>Financial capability</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="arrow-down"></div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-wrap">
+          <div class="step-card s2">
+            <div class="step-header">
+              <div class="step-num">2</div>
+              <div class="step-title">Eligibility & Pathway Selection</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col" style="flex:1.2">
+                <div class="step-col-label">PR Options Identified</div>
+                <div class="pill-group">
+                  <span class="pill">Skilled Migration</span>
+                  <span class="pill">PNP</span>
+                  <span class="pill">Employer-Sponsored</span>
+                  <span class="pill">Study to PR</span>
+                  <span class="pill">Family Sponsorship</span>
+                  <span class="pill">Investor / Business</span>
+                </div>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Explained</div>
+                <ul class="step-items">
+                  <li>Migration timelines</li>
+                  <li>Country requirements</li>
+                  <li>Best-fit pathway</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="arrow-down"></div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-wrap">
+          <div class="step-card s3">
+            <div class="step-header">
+              <div class="step-num">3</div>
+              <div class="step-title">Documentation Collection</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col">
+                <div class="step-col-label">Documents Prepared</div>
+                <ul class="step-items">
+                  <li>Valid Passport</li>
+                  <li>Resume / CV</li>
+                  <li>Educational credentials</li>
+                  <li>Employment certificates</li>
+                </ul>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Also Included</div>
+                <ul class="step-items">
+                  <li>Birth / Marriage certificates</li>
+                  <li>Police clearance</li>
+                  <li>Financial documents</li>
+                  <li>Immigration compliance</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="arrow-down"></div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-wrap">
+          <div class="step-card s4">
+            <div class="step-header">
+              <div class="step-num">4</div>
+              <div class="step-title">English Language & Qualification Requirements</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col">
+                <div class="step-col-label">Language Tests</div>
+                <div class="pill-group">
+                  <span class="pill">IELTS</span>
+                  <span class="pill">CELPIP</span>
+                  <span class="pill">PTE</span>
+                  <span class="pill">OET</span>
+                  <span class="pill">TOEFL</span>
+                </div>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Credential Evaluators</div>
+                <div class="pill-group">
+                  <span class="pill">WES</span>
+                  <span class="pill">IQAS</span>
+                  <span class="pill">ACS</span>
+                  <span class="pill">NZQA</span>
+                  <span class="pill">Others</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="arrow-down"></div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step-wrap">
+          <div class="step-card s5">
+            <div class="step-header">
+              <div class="step-num">5</div>
+              <div class="step-title">Profile Creation & Registration</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col">
+                <div class="step-col-label">Profiles Created</div>
+                <ul class="step-items">
+                  <li>Immigration profiles set up</li>
+                  <li>EOI (Expression of Interest) submitted</li>
+                </ul>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Systems Registered</div>
+                <div class="pill-group">
+                  <span class="pill">Express Entry</span>
+                  <span class="pill">PNP Programs</span>
+                  <span class="pill">Skilled Migration</span>
+                  <span class="pill">Regional Programs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="arrow-down"></div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="step-wrap">
+          <div class="step-card s6">
+            <div class="step-header">
+              <div class="step-num">6</div>
+              <div class="step-title">Employer & Provincial Matching</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col">
+                <div class="step-col-label">Assistance Provided</div>
+                <ul class="step-items">
+                  <li>Employer sponsorship opportunities</li>
+                  <li>Provincial / regional nominations</li>
+                  <li>Job matching support</li>
+                </ul>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Coordination</div>
+                <ul class="step-items">
+                  <li>Partner employer networks</li>
+                  <li>Partner institutions</li>
+                  <li>Applicable referrals</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /LEFT COLUMN -->
+
+      <!-- RIGHT COLUMN: Steps 7–12 -->
+      <div class="flow-column">
+
+        <!-- STEP 7 -->
+        <div class="step-wrap">
+          <div class="step-card s7">
+            <div class="step-header">
+              <div class="step-num">7</div>
+              <div class="step-title">PR Application Processing</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col">
+                <div class="step-col-label">Application Managed</div>
+                <ul class="step-items">
+                  <li>Complete PR application prepared</li>
+                  <li>Application submitted</li>
+                  <li>Progress monitored</li>
+                </ul>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Ongoing Support</div>
+                <ul class="step-items">
+                  <li>Additional document requests</li>
+                  <li>Compliance with deadlines</li>
+                  <li>Status coordination</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="arrow-down"></div>
+        </div>
+
+        <!-- STEP 8 -->
+        <div class="step-wrap">
+          <div class="step-card s8">
+            <div class="step-header">
+              <div class="step-num">8</div>
+              <div class="step-title">Medical, Biometrics & Background Checks</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col">
+                <div class="step-col-label">Scheduled</div>
+                <ul class="step-items">
+                  <li>Medical examination</li>
+                  <li>Biometrics collection</li>
+                  <li>Police clearance updates</li>
+                </ul>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Compliance</div>
+                <ul class="step-items">
+                  <li>Immigration requirements met</li>
+                  <li>Timeline coordination</li>
+                  <li>Authority submissions</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="arrow-down"></div>
+        </div>
+
+        <!-- STEP 9 -->
+        <div class="step-wrap">
+          <div class="step-card s9">
+            <div class="step-header">
+              <div class="step-num">9</div>
+              <div class="step-title">PR Approval & Visa Grant 🎉</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col">
+                <div class="step-col-label">Received</div>
+                <ul class="step-items">
+                  <li>Permanent Residency approval</li>
+                  <li>Visa grant notification</li>
+                  <li>COPR (if applicable)</li>
+                </ul>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Next Steps</div>
+                <ul class="step-items">
+                  <li>Travel requirements finalized</li>
+                  <li>Relocation preparations</li>
+                  <li>Pre-departure briefing</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="arrow-down"></div>
+        </div>
+
+        <!-- STEP 10 -->
+        <div class="step-wrap">
+          <div class="step-card s10">
+            <div class="step-header">
+              <div class="step-num">10</div>
+              <div class="step-title">Pre-Departure Orientation</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col">
+                <div class="step-col-label">Orientation Covers</div>
+                <ul class="step-items">
+                  <li>Culture & lifestyle</li>
+                  <li>Employment expectations</li>
+                  <li>Cost of living</li>
+                </ul>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Practical Prep</div>
+                <ul class="step-items">
+                  <li>Transportation guidance</li>
+                  <li>Climate preparation</li>
+                  <li>Government services overview</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="arrow-down"></div>
+        </div>
+
+        <!-- STEP 11 -->
+        <div class="step-wrap">
+          <div class="step-card s11">
+            <div class="step-header">
+              <div class="step-num">11</div>
+              <div class="step-title">Arrival & Settlement Assistance</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col">
+                <div class="step-col-label">On Arrival</div>
+                <ul class="step-items">
+                  <li>Airport arrival guidance</li>
+                  <li>Accommodation support</li>
+                  <li>Bank account setup</li>
+                </ul>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Registration</div>
+                <ul class="step-items">
+                  <li>Tax / SIN / IRD registrations</li>
+                  <li>Health insurance</li>
+                  <li>Schooling for dependents</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="arrow-down"></div>
+        </div>
+
+        <!-- STEP 12 -->
+        <div class="step-wrap">
+          <div class="step-card s12">
+            <div class="step-header">
+              <div class="step-num">12</div>
+              <div class="step-title">Long-Term Settlement & Citizenship Pathway ⭐</div>
+            </div>
+            <div class="step-body">
+              <div class="step-col">
+                <div class="step-col-label">Ongoing Support</div>
+                <ul class="step-items">
+                  <li>PR renewal guidance</li>
+                  <li>Citizenship eligibility assistance</li>
+                  <li>Family sponsorship support</li>
+                </ul>
+              </div>
+              <div class="step-col">
+                <div class="step-col-label">Long-Term</div>
+                <ul class="step-items">
+                  <li>Career integration assistance</li>
+                  <li>Long-term settlement planning</li>
+                  <li>Continued ECC support</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /RIGHT COLUMN -->
+    </div><!-- /flow-grid -->
+
+    <!-- CONNECTOR LABEL BETWEEN COLUMNS (visual only, decorative) -->
+
+    <!-- OUTCOME BAR -->
+    <div class="outcome-bar">
+      <div class="outcome-icon">🏆</div>
+      <h3>Outcome: Successful Permanent Residency & Pathway to Citizenship</h3>
+      <p>From first inquiry to long-term settlement — ECC Consulting Global walks with you every step of the way.</p>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">ECC CONSULTING GLOBAL</div>
+    <div class="footer-tagline">"Building Your Future Beyond Borders"</div>
+    <div class="footer-note">Confidential — For Client Use Only<br>© ECC Consulting Global</div>
+  </div>
+
+</div><!-- /page -->
+</div><!-- /pr-page -->
+
+<div id="student-page" class="page-view">
+<div class="page student-page">
+
+  <div class="header">
+    <div class="header-left">
+      <img class="header-logo" src="ecc-logo.jpeg" alt="ECC Consulting Global logo">
+    </div>
+    <div class="header-title">
+      <h1>International Student<br>Pathways Process</h1>
+      <p>From inquiry to study abroad, settlement support, and graduate PR options</p>
+    </div>
+    <div class="header-badge">
+      <span>13-STEP</span>
+      <span>STUDENT</span>
+      <span>GUIDE</span>
+    </div>
+  </div>
+
+  <div class="countries-strip">
+    <span class="countries-label">Countries Offered by ECC:</span>
+    <span class="country-pill">Canada</span>
+    <span class="country-pill">Australia</span>
+    <span class="country-pill">New Zealand</span>
+    <span class="country-pill">United Kingdom</span>
+    <span class="country-pill">Ireland</span>
+    <span class="country-pill">Germany</span>
+    <span class="country-pill">France</span>
+    <span class="country-pill">Malta</span>
+    <span class="country-pill">Dubai</span>
+    <span class="country-pill">United States</span>
+  </div>
+
+  <div class="content">
+    <div class="student-intro">
+      <h2>ECC Consulting Global &ndash; International Student Pathways Process</h2>
+      <p>A structured student journey covering lead intake, consultation, school matching, English preparation, document screening, applications, enrollment, visa processing, travel readiness, arrival support, and post-study migration options.</p>
+    </div>
+
+    <div class="student-grid">
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">1</div>
+          <div class="step-title">Initial Inquiry &amp; Lead Generation</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block">
+            <h4>Channels</h4>
+            <ul class="student-list">
+              <li>Facebook / Instagram campaigns</li>
+              <li>Website landing pages</li>
+              <li>WhatsApp inquiries</li>
+              <li>Webinars and seminars</li>
+              <li>Agent referrals</li>
+              <li>Walk-in clients</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>Action Steps</h4>
+            <ul class="student-list">
+              <li>Capture full name, nationality, age, education, preferred country, budget, and English level in CRM</li>
+              <li>Assign counselor or consultant</li>
+              <li>Schedule free consultation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">2</div>
+          <div class="step-title">Free Consultation &amp; Assessment</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block">
+            <h4>Purpose</h4>
+            <ul class="student-list">
+              <li>Determine the best country, program, and pathway</li>
+              <li>Review study, work, PR, and family goals</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>Assessment Areas</h4>
+            <ul class="student-list">
+              <li>Academic qualifications</li>
+              <li>Work experience</li>
+              <li>Financial capability</li>
+              <li>English proficiency</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">3</div>
+          <div class="step-title">Country &amp; School Matching</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block">
+            <h4>ECC Responsibilities</h4>
+            <ul class="student-list">
+              <li>Recommend suitable institutions</li>
+              <li>Match courses with career goals</li>
+              <li>Explain tuition, living costs, visa rules, PR opportunities, dependent visas, and work rights</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>Output</h4>
+            <ul class="student-list">
+              <li>Shortlisted universities or colleges</li>
+              <li>Proposed study pathway</li>
+              <li>Estimated total cost</li>
+              <li>Timeline of process</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">4</div>
+          <div class="step-title">English Proficiency Preparation</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block">
+            <h4>Accepted Exams</h4>
+            <ul class="student-list">
+              <li>IELTS</li>
+              <li>PTE</li>
+              <li>TOEFL</li>
+              <li>Duolingo for selected schools</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>ECC Support</h4>
+            <ul class="student-list">
+              <li>IELTS tutorial referral partners</li>
+              <li>Mock exams</li>
+              <li>Review materials</li>
+              <li>Enrollment assistance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">5</div>
+          <div class="step-title">Document Collection &amp; Pre-Screening</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block">
+            <h4>Required Documents</h4>
+            <ul class="student-list">
+              <li>Passport, diploma, and TOR</li>
+              <li>Employment certificates and resume/CV</li>
+              <li>Birth and marriage certificates if applicable</li>
+              <li>Bank statements and sponsor documents</li>
+              <li>English exam results</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>ECC Internal Process</h4>
+            <ul class="student-list">
+              <li>Verify authenticity</li>
+              <li>Check completeness</li>
+              <li>Evaluate visa risk</li>
+              <li>Prepare student profile</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">6</div>
+          <div class="step-title">School Application Submission</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block">
+            <h4>ECC Responsibilities</h4>
+            <ul class="student-list">
+              <li>Complete application forms</li>
+              <li>Upload documents</li>
+              <li>Coordinate with school representatives</li>
+              <li>Monitor application status</li>
+              <li>Arrange interviews if required</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>Student Receives</h4>
+            <ul class="student-list">
+              <li>Letter of Offer</li>
+              <li>Conditional Offer when applicable</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">7</div>
+          <div class="step-title">Tuition Fee &amp; Enrollment</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block">
+            <h4>Process</h4>
+            <ul class="student-list">
+              <li>Student signs enrollment agreement</li>
+              <li>Initial tuition deposit payment</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>School Issues</h4>
+            <ul class="student-list">
+              <li>COE for Australia</li>
+              <li>PAL / tuition receipt for Canada</li>
+              <li>CAS for the UK</li>
+              <li>Offer confirmation for other countries</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">8</div>
+          <div class="step-title">Visa Processing Stage</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block">
+            <h4>ECC Visa Team</h4>
+            <ul class="student-list">
+              <li>Visa document preparation</li>
+              <li>SOP / Study Plan creation</li>
+              <li>Financial justification</li>
+              <li>Biometrics guidance</li>
+              <li>Medical examination instructions</li>
+              <li>Visa application submission</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>Key Components</h4>
+            <ul class="student-list">
+              <li>Genuine Student Requirement</li>
+              <li>Financial capability proof</li>
+              <li>Strong home ties</li>
+              <li>Career alignment</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">9</div>
+          <div class="step-title">Visa Decision</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block">
+            <h4>Approved</h4>
+            <ul class="student-list">
+              <li>Visa issuance</li>
+              <li>Pre-departure orientation</li>
+              <li>Travel assistance</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>Refused</h4>
+            <ul class="student-list">
+              <li>Review refusal reasons</li>
+              <li>Reapply or reconsider country pathway</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">10</div>
+          <div class="step-title">Pre-Departure Orientation</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block">
+            <h4>ECC Provides</h4>
+            <ul class="student-list">
+              <li>Airport procedures</li>
+              <li>Accommodation guidance</li>
+              <li>Student work rights orientation</li>
+              <li>Cultural adjustment tips</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>Setup Guidance</h4>
+            <ul class="student-list">
+              <li>Insurance guidance</li>
+              <li>Banking information</li>
+              <li>SIM card setup information</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">11</div>
+          <div class="step-title">Arrival &amp; Settlement Assistance</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block">
+            <h4>Support Includes</h4>
+            <ul class="student-list">
+              <li>Airport pickup coordination</li>
+              <li>Accommodation support</li>
+              <li>School registration guidance</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>Orientation</h4>
+            <ul class="student-list">
+              <li>Student orientation</li>
+              <li>Local transportation guidance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step">
+        <div class="step-header">
+          <div class="step-num">12</div>
+          <div class="step-title">Student Support While Abroad</div>
+        </div>
+        <div class="student-blocks">
+          <div class="student-block full">
+            <h4>ECC Continuous Support</h4>
+            <ul class="student-list">
+              <li>Visa extension guidance</li>
+              <li>Course transfer assistance</li>
+              <li>Part-time job referrals</li>
+              <li>Graduate visa assistance</li>
+              <li>PR pathway consultation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-step wide">
+        <div class="step-header">
+          <div class="step-num">13</div>
+          <div class="step-title">Graduate Pathway &amp; Permanent Residency</div>
+        </div>
+        <div class="student-blocks three">
+          <div class="student-block">
+            <h4>Canada</h4>
+            <ul class="student-list">
+              <li>PGWP</li>
+              <li>Express Entry</li>
+              <li>PNP Programs</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>Australia</h4>
+            <ul class="student-list">
+              <li>Temporary Graduate Visa</li>
+              <li>Skilled Migration</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>New Zealand</h4>
+            <ul class="student-list">
+              <li>Post Study Work Visa</li>
+              <li>Skilled Migrant Category</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>United Kingdom</h4>
+            <ul class="student-list">
+              <li>Graduate Route Visa</li>
+            </ul>
+          </div>
+          <div class="student-block">
+            <h4>Ireland</h4>
+            <ul class="student-list">
+              <li>Stamp 1G Graduate Scheme</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="outcome-bar">
+      <div class="outcome-icon">ECC</div>
+      <h3>Outcome: International Study Pathway with Ongoing ECC Support</h3>
+      <p>From first inquiry to post-study options, ECC Consulting Global supports each student through every major decision point.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">ECC CONSULTING GLOBAL</div>
+    <div class="footer-tagline">"Building Your Future Beyond Borders"</div>
+    <div class="footer-note">Confidential &ndash; For Client Use Only<br>&copy; ECC Consulting Global</div>
+  </div>
+
+</div><!-- /student page -->
+</div><!-- /student-page -->
+
+<script>
+  const switchButtons = document.querySelectorAll('.page-switcher button');
+  const pageViews = document.querySelectorAll('.page-view');
+
+  switchButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const targetId = button.getAttribute('data-target');
+
+      switchButtons.forEach((item) => item.classList.toggle('active', item === button));
+      pageViews.forEach((view) => view.classList.toggle('active', view.id === targetId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
